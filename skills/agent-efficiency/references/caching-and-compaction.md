@@ -35,39 +35,40 @@ Run the "cost by conversation size" query before and after the change. If most o
 
 ### A different threshold per model
 
-`buffer` applies to every model, so lowering it also shortens your coordinator sessions. To compact one model earlier, lower that model's context limit instead. Compaction starts at the model's context limit minus `buffer`, so with `buffer: 700000` a limit of `850000` compacts at about 150k:
+`buffer` is one setting for every model. Raising it until workers compact at 150k would cut coordinator sessions short at 150k too. To compact one model earlier, lower that model's context limit instead. Compaction starts at the model's context limit minus `buffer`, so with `buffer: 700000` a limit of `850000` compacts at about 150k:
 
 ```json
-"provider": {
+"providers": {
   "your-provider": {
     "models": {
-      "your-worker-model": { "limit": { "context": 850000, "output": 384000 } }
+      "your-worker-model": { "limit": { "context": 850000, "output": 128000 } }
     }
   }
 }
 ```
 
-Use the real provider and model ids from `opencode api get /api/model`, and copy `output` from the catalog entry there (384000 is only an example).
-
-- OpenCode merges this with the catalog entry, so the model keeps its tools, prices and variants. Confirm with `opencode api get /api/model` that only `limit` changed. Older versions name the key `provider`, newer ones `providers`. Use whichever your file already uses.
-- Keep `output` at the catalog value. The new context limit also caps how large the session can grow, so set it well above the size you want compaction to start at.
-- Config changes reload by themselves, but every running session pays one cache rebuild on its next turn.
+- Take the real provider and model ids, and the catalog `output` value, from `opencode api get /api/model` (128000 is only an example). Run it again afterwards. Only `limit` should have changed; OpenCode merges the override with the catalog entry, so the model keeps its tools, prices and variants.
+- The V2 docs call the key `providers`. 2.x (checked on 2.3) still reads the V1 name `provider`. Use whichever your file already has.
+- Keep the new limit above `buffer`. If it isn't, OpenCode ignores `buffer` for that model and keeps the default 15% free, which compacts *later*.
+- If the catalog entry also has `limit.input`, check which one moves the threshold (watch when the next compaction happens), and lower `input` too if needed.
+- The new limit also caps how large a session can grow, so keep it well above the compaction point.
+- Config changes reload by themselves, but every running session pays one cache rebuild on its next turn (see Cache rebuilds below).
 
 ### Where to set the threshold
 
-The tool defaults compact when the window is nearly full: OpenCode keeps 15% free, and Claude Code and Codex compact at roughly 90-95% full. On a 1M-token model that is 850k or more, and that is what most people run without knowing it. Careful users keep sessions much shorter, for two reasons. Every turn re-reads the whole history, and models get less reliable as the context fills up.
+The defaults compact when the window is nearly full. OpenCode keeps 15% free (at least 16k), and Claude Code and Codex also compact late, somewhere around 80-95% full depending on version. On a 1M-token model that is roughly 800k-950k, and most people run it without knowing. It usually pays to compact much earlier, for two reasons. Every turn re-reads the whole history, and models often get less reliable as the context fills up.
 
 | Session type | Compact around | Why |
 |---|---|---|
 | Worker agents on bounded tasks (implementation, tests, audits) | 150-200k | They rarely need old history, and they make most of the calls |
 | Coordinators and planners | about 300k | They track what several workers did, and losing that costs more than the tokens |
-| Default on a 1M window | 850k+ | Avoid this |
+| Default on a 1M window | 800k+ | Avoid this |
 
-If workers start losing track of details on long tasks, raise their limit toward 200k. Also raise `keep.tokens` so more of the recent conversation is kept word for word.
+If workers start losing track of details on long tasks, raise their compaction point toward 200k (with `buffer: 700000`, a limit of `900000`). Also raise `keep.tokens` so more of the recent conversation is kept word for word.
 
 ### Estimate the saving before promising one
 
-Earlier compaction only shrinks the part of the bill that comes from re-reading history. Price the last day's tokens for that model (fresh input, cache read, output) before quoting a number. On cheap models with very low cache-read prices, re-read history can be about half the bill rather than most of it. Halving the threshold then saves about a quarter to a third, not half.
+Earlier compaction only shrinks the part of the bill that comes from re-reading history. Price the last day's tokens for that model (fresh input, cache read, output) before quoting a number. On cheap models with very low cache-read prices, re-read history can be about half the bill rather than most of it. Halving the threshold then saves somewhat less than half of that share: about a quarter of the bill when re-reads are half of it, because the system prompt and the summary don't shrink.
 
 The other lever is how many sessions run at once. A threshold limits the cost of each call, not the number of calls. In the setup above, usage grew about 5x in a week mostly because work moved to more parallel worker sessions, not because sessions grew longer. Per-agent call counts (`agent-usage.sh`) show whether one agent type dominates. If it does, cap how many of it a coordinator runs in parallel, and close finished sessions.
 
