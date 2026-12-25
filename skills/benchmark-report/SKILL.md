@@ -1,6 +1,6 @@
 ---
 name: benchmark-report
-description: Prove an AI feature works with a frozen benchmark, held-out set, repeated runs, baselines, a regression gate and a system card. Use whenever an AI feature is built, changed or marketed, or for 'how accurate', 'prove it', 'eval'. Not for unit or load tests.
+description: Prove an AI feature works with a frozen benchmark, held-out set, repeated runs, baselines, a regression gate and a system card. Use whenever an AI feature is built, changed or marketed, for a model or prompt swap, or for 'how accurate', 'prove it', 'eval'. Not for unit or load tests.
 ---
 
 # Benchmark report
