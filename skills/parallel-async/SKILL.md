@@ -1,6 +1,6 @@
 ---
 name: parallel-async
-description: Deep-scan a TypeScript/JavaScript repo's hot paths (pages, metadata, API routes, middleware, auth/session, database query helpers, serverless and edge handlers) for unnecessary sequential async calls and fix them safely - Promise.all for independent reads, start-early/await-late, reads behind gates, per-request cache() dedupe, batched IN queries instead of N+1 loops, capped concurrency pools, atomic batches for multi-writes. Ships a triage scanner (scripts/find_sequential_awaits.py). Use when the user says parallelize awaits, sequential awaits, waterfall, request waterfall, N+1, too many round trips, speed up hot paths, Promise.all, or /parallel-async. Works with Next.js, Cloudflare Workers, Node servers, Drizzle, postgres.js, D1 and similar stacks.
+description: Scan TS/JS hot paths (pages, API routes, middleware, DB helpers) for sequential awaits and N+1 loops and fix them with Promise.all, caching and batching. Use for 'parallelize awaits', waterfall, N+1, too many round trips.
 ---
 
 # Parallel async: remove unnecessary sequential awaits on hot paths

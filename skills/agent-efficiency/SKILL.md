@@ -70,7 +70,7 @@ Then ask which rows to apply. Changing the models someone relies on is their cal
 
 ## 5. Apply (approved rows only)
 
-Follow `references/apply.md`: back up each file, change only the model line, verify the ID, copy to any other machines, restart, and save a usage snapshot as the baseline for the next comparison.
+Follow `references/apply.md`: back up each file, change only the model line, verify the ID, copy to any other machines, restart, and save a usage snapshot as the baseline for the next comparison. To check whether a change worked, follow `references/before-after.md`; save its baseline before you apply anything.
 
 ## Report format
 
