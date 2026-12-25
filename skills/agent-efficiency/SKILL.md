@@ -1,6 +1,6 @@
 ---
 name: agent-efficiency
-description: Measure which OpenCode agents and sessions use up your paid model budget (a subscription quota or an API bill), find where the tokens actually go (long sessions, cache rebuilds, compaction, plugins that break the prompt cache), research current prices and benchmark rankings for cheaper models, and recommend - then, once approved, apply - a per-agent model and effort plan. Use when someone says agent usage, usage breakdown, quota or limits running out, "we're burning through tokens", cheaper models, model routing, which agents can use a cheaper model, agent efficiency, token efficiency, or asks about compaction, prompt caching, cache rebuilds, long sessions, or sessions stuck on a retired model.
+description: Measure which OpenCode agents and sessions use up your paid model budget (a subscription quota or an API bill), find where the tokens actually go (long sessions, cache rebuilds, compaction, plugins that break the prompt cache), research current prices and benchmark rankings for cheaper models, and recommend - then, once approved, apply - a per-agent model and effort plan. Use when someone says agent usage, usage breakdown, quota or limits running out, "we're burning through tokens", cheaper models, model routing, which agents can use a cheaper model, agent efficiency, token efficiency, or asks about compaction, prompt caching, cache rebuilds, long sessions, sessions stuck on a retired model, or whether a change saved tokens.
 ---
 
 # Agent efficiency
@@ -70,7 +70,7 @@ Then ask which rows to apply. Changing the models someone relies on is their cal
 
 ## 5. Apply (approved rows only)
 
-Follow `references/apply.md`: back up each file, change only the model line, verify the ID, copy to any other machines, restart, and save a usage snapshot as the baseline for the next comparison.
+Follow `references/apply.md`: back up each file, change only the model line, verify the ID, copy to any other machines, restart, and save a usage snapshot as the baseline for the next comparison. To check whether a change worked, follow `references/before-after.md`; save its baseline before you apply anything.
 
 ## Report format
 

@@ -1,6 +1,6 @@
 ---
 name: benchmark-report
-description: Prove an AI feature works the way frontier AI labs prove model capability - a frozen benchmark with an answer key, a held-out set, repeated runs with error bars, baselines, per-slice breakdowns, failure analysis, a ratcheted regression gate, and a "system card" style report with only qualified claims. Use whenever an AI feature is built, changed or marketed (extraction, classification, document Q&A, agents, any model or prompt swap), whenever someone asks "how accurate is it", "prove it", "benchmark", "eval", "score it", "accuracy report", "is the new version better", or wants a number for a customer, investor or landing page - even if they don't say "benchmark". Not for ordinary unit tests, load testing, or website performance audits.
+description: Prove an AI feature works with a frozen benchmark, held-out set, repeated runs, baselines, a regression gate and a system card. Use whenever an AI feature is built, changed or marketed, for a model or prompt swap, or for 'how accurate', 'prove it', 'eval'. Not for unit or load tests.
 ---
 
 # Benchmark report
